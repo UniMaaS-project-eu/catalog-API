@@ -1,0 +1,12 @@
+{
+    "metadatacriteria": [
+        {"properties": "http://www.w3.org/ns/msc_dms#description", "value": "Dataset 2 for Internal Processes from ttl file"},
+        {"properties": "http://www.w3.org/ns/msc_dms#aboutProcess"},
+        {"properties": "http://www.w3.org/ns/msc_dms#relatedSpatialRegion"},
+        {"properties": "http://www.w3.org/ns/msc_dms#name"},
+        {"properties": "http://www.w3.org/ns/msc_dms#aboutSupplier"}
+
+    ],
+    "participant": "did:web:localhost%3A7093:provider1",
+    "recursion": true
+}

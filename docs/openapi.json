@@ -1,0 +1,241 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Access API for the federated catalog of UniMaaS",
+    "description": "Access API for the federated catalog of UniMaaS.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Read Root",
+        "description": "Function to indicate the API is running",
+        "operationId": "read_root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/datasets": {
+      "post": {
+        "summary": "Get Datasets Metadata",
+        "description": "Gets all datasets and filters them if applicable.",
+        "operationId": "get_datasets_metadata_datasets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SearchRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Filters"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Datasets Metadata Datasets Post"
+                },
+                "example": [
+                  {
+                    "metadatacriteria": [
+                      {
+                        "properties": "metadata_tag",
+                        "value": "metadata_value"
+                      }
+                    ],
+                    "participantId": "participant1",
+                    "recursie": 1
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MetadataCriterion": {
+        "properties": {
+          "properties": {
+            "type": "string",
+            "title": "Properties"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "properties"
+        ],
+        "title": "MetadataCriterion",
+        "description": "Metadata that the users wants to have returned from the dataset."
+      },
+      "SearchRequest": {
+        "properties": {
+          "metadatacriteria": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/MetadataCriterion"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadatacriteria"
+          },
+          "participant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Participant"
+          },
+          "recursion": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recursion"
+          }
+        },
+        "type": "object",
+        "title": "SearchRequest",
+        "description": "Search request models that the users sends to the API.",
+        "examples": [
+          {
+            "metadatacriteria": [
+              {
+                "properties": "http://www.w3.org/ns/msc_dms#description",
+                "value": "Dataset 2 for Internal Processes from ttl file"
+              },
+              {
+                "properties": "http://www.w3.org/ns/msc_dms#aboutProcess"
+              },
+              {
+                "properties": "http://www.w3.org/ns/msc_dms#relatedSpatialRegion"
+              },
+              {
+                "properties": "http://www.w3.org/ns/msc_dms#name"
+              },
+              {
+                "properties": "http://www.w3.org/ns/msc_dms#aboutSupplier"
+              }
+            ],
+            "participant": "did:web:localhost%3A7093:provider1",
+            "recursion": true
+          }
+        ]
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
